@@ -1,0 +1,253 @@
+<!doctype html><html lang="fa" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>گزارش Orbit Agent</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@600&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--font:'Manrope','Vazirmatn',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;--disp:'Space Grotesk','Vazirmatn',var(--font);--ok:#3ddc97;--wr:#ffb84d;--er:#ff6b7a}
+[data-theme=dark]{--bg:#060a14;--bg2:#0a1330;--panel:rgba(20,31,58,.55);--panel2:rgba(255,255,255,.045);--line:rgba(130,170,255,.14);--tx:#eaf0ff;--mut:#8b9abf;--ac:#4f8cff;--ac2:#8f7bff;--shadow:0 24px 60px rgba(0,0,0,.45);--inset:inset 0 1px 0 rgba(255,255,255,.06);--paper:#f4f6ff;--papertx:#14213f;--bgfx:radial-gradient(900px 520px at 12% -5%,rgba(79,140,255,.22),transparent 60%),radial-gradient(800px 520px at 95% 105%,rgba(143,123,255,.18),transparent 60%)}
+[data-theme=light]{--bg:#f1f4fd;--bg2:#e8ecfb;--panel:rgba(255,255,255,.78);--panel2:rgba(40,70,160,.05);--line:rgba(40,70,160,.13);--tx:#10203f;--mut:#63708f;--ac:#3d6bff;--ac2:#8a5cff;--shadow:0 22px 50px rgba(50,75,160,.14);--inset:inset 0 1px 0 #fff;--paper:#fff;--papertx:#14213f;--bgfx:radial-gradient(900px 520px at 10% -5%,rgba(120,150,255,.3),transparent 60%),radial-gradient(800px 520px at 100% 100%,rgba(190,160,255,.28),transparent 60%)}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bgfx),var(--bg);background-attachment:fixed;color:var(--tx);font:14.5px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);margin:0;font-weight:600;letter-spacing:-.01em}h3{font-size:15px;margin-bottom:12px}h2{font-size:21px;margin-bottom:14px}
+a{color:var(--ac)}small{color:var(--mut);font-size:12px}.mut{color:var(--mut)}.sm{font-size:12.5px}.grow{flex:1}
+button{font:inherit;color:inherit;cursor:pointer}input,select,textarea{font:inherit;color:inherit}
+.ic{width:19px;height:19px;flex:none}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow),var(--inset);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.pad{padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);transition:.18s;font-weight:600;font-size:13.5px}
+.btn:hover{border-color:var(--ac);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(79,140,255,.35)}
+.btn.danger{color:var(--er)}.btn.wide{width:100%;margin-top:10px}
+.ib{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);transition:.18s;flex:none}
+.ib:hover{border-color:var(--ac);color:var(--ac)}.ib.sm{width:28px;height:28px;border-radius:9px}.ib.sm .ic{width:15px;height:15px}
+.ib.go{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#fff}.ib.rec{background:var(--er);color:#fff;border:0;animation:pulse 1s infinite}
+.tag{display:inline-block;padding:1px 8px;border-radius:7px;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac);font-size:10.5px;font-weight:700;letter-spacing:.04em}
+.pill{padding:2px 10px;border-radius:99px;font-size:11.5px;font-weight:600;background:var(--panel2);color:var(--mut);white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.pill.error{background:color-mix(in srgb,var(--er) 16%,transparent);color:var(--er)}
+.pill.running{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}.pill.skipped{background:color-mix(in srgb,var(--wr) 16%,transparent);color:var(--wr)}
+.dotc{width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}.dotc.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}.dotc.error{background:var(--er);box-shadow:0 0 10px var(--er)}.dotc.skipped{background:var(--wr)}.dotc.running{background:var(--ac)}
+.empty{color:var(--mut);text-align:center;padding:26px 10px}.empty.sm{padding:10px}.empty.big{grid-column:1/-1;padding:70px 10px}.empty .ic{width:36px;height:36px;opacity:.5}
+/* forms */
+label{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{display:block;width:100%;margin-top:6px;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);outline:0;transition:.15s;color:var(--tx);font-weight:500}
+select option{color:#111}textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+input[type=color]{display:block;width:60px;height:38px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:none;padding:2px}
+.form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row2{display:flex;gap:10px}.lbl{font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:-6px}
+.ck{display:flex;align-items:center;gap:8px;color:var(--tx);font-weight:500;padding-top:22px}.checks .ck{display:inline-flex;margin-inline-end:18px;padding-top:0}.step .ck{padding-top:0}
+input[type=checkbox],input[type=radio]{accent-color:var(--ac);width:16px;height:16px}
+.sw{position:relative;width:44px;height:25px;flex:none;padding:0}.sw input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:99px;background:var(--panel2);border:1px solid var(--line);transition:.2s}.sw i:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:17px;height:17px;border-radius:50%;background:var(--mut);transition:.2s}
+.sw input:checked+i{background:var(--ac);border-color:var(--ac)}.sw input:checked+i:after{background:#fff;inset-inline-start:22px}
+.alert{background:color-mix(in srgb,var(--er) 15%,transparent);border:1px solid color-mix(in srgb,var(--er) 40%,transparent);color:var(--er);padding:9px 12px;border-radius:12px;margin:10px 0;font-size:13px}
+/* avatars */
+.av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--c,#4f8cff) 80%,#fff),var(--c,#4f8cff));box-shadow:0 0 0 2px var(--line)}
+.av svg{width:78%}.av.sm{width:32px;height:32px}.av.user{background:linear-gradient(145deg,hsl(var(--h,220) 80% 62%),hsl(calc(var(--h,220) + 40) 70% 45%));color:#fff;font-weight:700}
+/* layout */
+.app{display:grid;grid-template-columns:78px 1fr;height:100vh}
+.rail{position:relative;z-index:30;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 0;border-inline-end:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(14px)}
+.logo{width:42px;height:42px;border-radius:14px;margin-bottom:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;box-shadow:0 8px 24px rgba(79,140,255,.45)}.logo span{width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.nav{position:relative;width:46px;height:46px;border-radius:15px;border:1px solid transparent;background:none;display:grid;place-items:center;color:var(--mut);transition:.18s}
+.nav:hover{color:var(--tx);background:var(--panel2)}.nav.on{color:var(--ac);background:var(--panel);border-color:var(--line);box-shadow:0 0 24px color-mix(in srgb,var(--ac) 35%,transparent)}
+.nav:hover:after{content:attr(data-tip);position:absolute;inset-inline-start:56px;top:50%;transform:translateY(-50%);background:var(--tx);color:var(--bg);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;z-index:30;pointer-events:none}
+.dot{position:absolute;top:3px;inset-inline-end:3px;min-width:17px;height:17px;border-radius:9px;background:var(--er);color:#fff;font:700 10.5px/17px var(--font);text-align:center;font-style:normal;padding:0 4px}
+.main{display:flex;flex-direction:column;min-width:0;height:100vh}
+.top{display:flex;align-items:center;gap:10px;padding:16px 28px}.top h1{font-size:22px}.top p{margin:0;font-size:13px}
+.search{display:flex;align-items:center;gap:10px;min-width:260px;padding:9px 14px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--mut)}.search:hover{border-color:var(--ac)}.search span{flex:1;text-align:start}
+kbd{font:600 11px var(--font);padding:2px 7px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--mut)}
+.chip-btn{height:40px;min-width:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;font-weight:700}.chip-btn:hover{border-color:var(--ac)}
+.me{display:flex;align-items:center;gap:9px;padding:4px 6px 4px 4px;border-radius:99px;border:1px solid var(--line);background:var(--panel)}.me span{font-weight:600;font-size:13px}.me a{color:var(--mut);display:grid;padding:6px}
+.page{flex:1;overflow:auto;padding:4px 28px 28px;min-height:0}
+.bar-top{margin-bottom:16px}
+/* command */
+.cmd{display:grid;grid-template-columns:260px minmax(0,1fr) 290px;gap:20px;height:100%;min-height:560px}
+.side{padding:18px;overflow:auto}.qgrid{display:grid;gap:10px}
+.qcard{text-align:start;display:grid;gap:3px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);transition:.18s}.qcard:hover{border-color:var(--ac);transform:translateY(-2px)}
+.qcard b{font-size:12.5px;letter-spacing:.02em}.bar{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#41d3ff);border-radius:9px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.row>div{flex:1;min-width:0}.row b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.center{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.orbwrap{text-align:center;margin-top:-6px;flex:none}.orbwrap canvas{width:230px;height:230px;display:block;margin:0 auto -14px}.orbtxt{font:500 20px var(--disp);letter-spacing:.02em;min-height:30px}
+.feed{flex:1;min-height:150px;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;gap:11px}.mh{display:flex;align-items:center;gap:8px}.mh b{font-size:13.5px}.mh time{color:var(--mut);font-size:11.5px}.mb{white-space:pre-wrap;word-break:break-word;margin-top:2px}.msg.error .mb{color:var(--er)}.msg.user .mb{color:var(--tx)}
+.composer{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:18px}.composer input{border:0!important;background:none!important;box-shadow:none!important;margin:0!important;flex:1;font-size:15px}
+.hints{display:flex;gap:8px;flex-wrap:wrap}.hints button,.chipb{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);font-size:12.5px;color:var(--mut);display:inline-flex;align-items:center;gap:6px}.hints button:hover,.chipb:hover,.chipb.on{border-color:var(--ac);color:var(--ac)}.chipb .ic{width:14px;height:14px}
+/* dashboard */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.stat{padding:18px 20px;display:grid;gap:2px}.stat b{font:600 34px var(--disp);letter-spacing:-.02em}.stat span{font-size:12.5px;color:var(--mut)}.stat .up{color:var(--ok)}.stat .down{color:var(--er)}.stat .warn{color:var(--wr)}
+.dgrid{display:grid;grid-template-columns:2fr 1fr;gap:16px}.wide2{grid-column:1/-1}
+.hd{display:flex;justify-content:space-between;align-items:center}.lg{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut)}.lg i{width:9px;height:9px;border-radius:50%;background:var(--ac);margin-inline-start:8px}.lg i.e{background:var(--er)}
+.chart{width:100%;height:auto}.gl{stroke:var(--line);stroke-dasharray:3 4}.gt{fill:var(--mut);font-size:11px}.ln{fill:none;stroke-width:2.6;stroke-linecap:round}.ln.a{stroke:var(--ac)}.ln.e{stroke:var(--er);stroke-dasharray:5 5}.pt{fill:var(--bg);stroke:var(--ac);stroke-width:2.2}
+.live{display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;background:var(--panel2);margin-bottom:12px}.live b{display:block}.pulse{width:12px;height:12px;border-radius:50%;background:var(--mut);flex:none}.live.on .pulse{background:var(--ok);animation:pulse 1.6s infinite}
+.tbl{display:grid}.trow{border-bottom:1px solid var(--line)}.trow summary{display:flex;align-items:center;gap:12px;padding:11px 4px;cursor:pointer;list-style:none}.trow summary::-webkit-details-marker{display:none}.trow summary b{flex:1}.trow pre{margin:0 0 12px;padding:12px;border-radius:12px;background:var(--panel2);white-space:pre-wrap;word-break:break-word;font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}
+/* agents */
+.acanvas{position:relative;display:grid;grid-template-columns:1fr minmax(260px,340px) 1fr;gap:70px;align-items:center;min-height:520px;padding:10px 0}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.wire{fill:none;stroke:var(--ac);stroke-opacity:.45;stroke-width:1.6}.flow{fill:var(--ac);filter:drop-shadow(0 0 5px var(--ac))}
+.acol{display:grid;gap:26px;position:relative;z-index:1}
+.node{text-align:start;padding:18px;border-radius:22px;display:grid;gap:4px;transition:.2s;position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,var(--panel)),var(--panel));border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));box-shadow:var(--shadow),0 0 40px color-mix(in srgb,var(--c) 18%,transparent)}
+.node:hover{transform:translateY(-3px)}.nh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.node b{font:600 19px var(--disp)}.kv{display:flex;justify-content:space-between;padding-top:8px;margin-top:4px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.kv b{font:600 14px var(--font);color:var(--tx)}
+.orch{position:relative;z-index:1;padding:22px;display:grid;gap:14px;border-radius:26px;box-shadow:var(--shadow),0 0 60px color-mix(in srgb,var(--ac) 25%,transparent)}.orch p{margin:0;font-size:17px;line-height:1.5}.orchbar{display:flex;gap:10px;flex-wrap:wrap}
+/* workflows */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:18px}
+.tcard{padding:20px;display:grid;gap:16px}.th{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.th h3{margin:0 0 2px;font-size:17px}
+.pipe{display:flex;align-items:center;flex-wrap:wrap;row-gap:10px;padding:14px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}
+.pn{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:12px;font-size:12px;font-weight:700;background:var(--panel);border:1px solid var(--line)}.pn .ic{width:15px;height:15px}
+.pn.trig{color:var(--mut)}.pn.s-rss,.pn.s-fetch,.pn.s-watch{color:#58b8ff}.pn.s-ai{color:var(--ac2)}.pn.s-notify{color:var(--ok)}.pn.s-ping{color:var(--wr)}
+.pl{width:20px;height:2px;background:linear-gradient(90deg,var(--ac),var(--ac2));opacity:.6;flex:none}
+.tf{display:flex;align-items:center;gap:10px}
+.overlay{position:fixed;inset:0;background:rgba(3,6,15,.6);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:50;padding:20px;animation:fade .15s}
+.modal{width:min(520px,100%);max-height:92vh;overflow:auto;padding:24px;background:var(--bg2);animation:pop .18s}.modal.wide{width:min(720px,100%)}
+[data-theme=light] .modal{background:#fff}
+.mfoot{display:flex;gap:10px;align-items:center;margin-top:6px}.tplrow,.addstep{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.addstep{margin:10px 0 0}
+.step{border:1px solid var(--line);border-radius:16px;margin-top:10px;background:var(--panel2);overflow:hidden}.sh{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line)}.sh b{font-size:13px}.sb{padding:12px;display:grid;gap:10px}
+.avgrid{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0}.avopt{display:block;position:relative;cursor:pointer}.avopt input{position:absolute;opacity:0}.avopt .av{width:48px;height:48px;border:3px solid transparent;transition:.15s}.avopt input:checked+.av{border-color:var(--ac);box-shadow:0 0 18px var(--ac)}.avopt:hover .av{transform:scale(1.06)}
+/* approvals */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:18px}
+.paper{padding:18px;display:grid;gap:12px}.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ph small{flex-basis:100%}
+.paper textarea{background:var(--paper);color:var(--papertx);border-color:transparent;box-shadow:0 10px 30px rgba(0,0,0,.2);line-height:1.6;margin:0}.pf{display:flex;justify-content:flex-end;gap:10px}
+/* memory */
+.mgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.memviz{position:relative;min-height:340px;display:grid;place-items:center;overflow:hidden}.hole{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#000 38%,color-mix(in srgb,var(--ac) 70%,transparent) 62%,transparent 72%);box-shadow:0 0 60px color-mix(in srgb,var(--ac) 50%,transparent);animation:spin 18s linear infinite}
+.rings{position:absolute;width:250px;height:250px;border-radius:50%;border:1px dashed var(--line)}.rings:after{content:"";position:absolute;inset:-55px;border-radius:50%;border:1px dashed var(--line)}
+.orbits{position:absolute;width:0;height:0}.orbchip{position:absolute;white-space:nowrap;padding:6px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:12px;font-weight:600;transform:rotate(calc(360deg / var(--n) * var(--i))) translateX(165px) rotate(calc(-360deg / var(--n) * var(--i)));translate:-50% -50%}
+.memn{position:relative;text-align:center;z-index:2}.memn b{font:600 30px var(--disp);display:block}
+.note{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.note p{margin:2px 0;white-space:pre-wrap}
+/* settings / about */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px}
+.code{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin:12px 0}.code code{flex:1;word-break:break-all;font-size:12px;color:var(--ac)}.steps-l{padding-inline-start:18px;display:grid;gap:4px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hero{grid-column:1/-1;display:flex;gap:26px;align-items:center}.hero p{margin:0;color:var(--mut);line-height:1.8}.hero-orb canvas{width:170px;height:170px;display:block}
+.how{padding-inline-start:20px;display:grid;gap:10px;margin:0}.how li::marker{color:var(--ac);font-weight:700}
+.cmds{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}.cmds li{display:flex;gap:8px;flex-wrap:wrap}.cmds code{padding:3px 9px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-size:12.5px;color:var(--ac)}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.member{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}.member .av{width:44px;height:44px;font-size:18px}.member b{display:block}
+/* palette & toast */
+.pal-wrap{width:min(600px,100%);padding:10px;align-self:start;margin-top:12vh}.pin{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}.pin input{border:0!important;background:none!important;box-shadow:none!important;margin:0!important;font-size:16px}
+.pl2{max-height:48vh;overflow:auto;padding:8px 0 2px}.pi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;border:0;background:none;text-align:start}.pi span{flex:1;font-weight:600}.pi.on{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+.overlay:has(.pal-wrap){align-items:start}
+#toast-root{position:fixed;inset-inline-end:20px;bottom:20px;display:grid;gap:8px;z-index:80}.toast{padding:11px 16px;border-radius:13px;background:var(--tx);color:var(--bg);font-weight:600;font-size:13px;max-width:360px;box-shadow:var(--shadow);animation:pop .2s}.toast.bad{background:var(--er);color:#fff}.toast.out{opacity:0;transition:.3s}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(400px,100%);padding:30px;display:grid;gap:12px;text-align:center}.login-card label{text-align:start}.login-orb canvas{width:150px;height:150px}
+#tf[data-sch=manual] .only-interval,#tf[data-sch=manual] .only-daily,#tf[data-sch=interval] .only-daily,#tf[data-sch=daily] .only-interval{display:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:1180px){.cmd{grid-template-columns:1fr;height:auto}.side{max-height:300px}.stats{grid-template-columns:repeat(2,1fr)}.dgrid,.mgrid,.about{grid-template-columns:1fr}.acanvas{grid-template-columns:1fr;gap:20px}.tgrid,.sgrid,.agrid{grid-template-columns:1fr}.search kbd{display:none}.search{min-width:0}.search span{display:none}}
+@media (max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:1fr 62px}.rail{flex-direction:row;order:2;padding:6px;justify-content:space-around;border:0;border-top:1px solid var(--line);overflow-x:auto;gap:2px}.logo{display:none}.nav{flex:none}.nav:hover:after{display:none}.main{height:calc(100vh - 62px)}.top{padding:12px 16px;flex-wrap:wrap}.top h1{font-size:18px}.top p,.me span{display:none}.page{padding:4px 14px 20px}.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:10px}.hero{flex-direction:column;text-align:center}}
+/* no accidental text selection on UI clicks */
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select,pre,code,.mb{-webkit-user-select:text;user-select:text}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}
+img,svg,canvas{-webkit-user-drag:none;user-drag:none}
+.login-card{position:relative}.login-lang{position:absolute;top:14px;inset-inline-end:16px;font-size:13px;font-weight:700;text-decoration:none;color:var(--mut);padding:4px 10px;border-radius:99px;border:1px solid var(--line)}.login-lang:hover{color:var(--ac);border-color:var(--ac)}
+
+#rep{white-space:pre-wrap;margin-top:14px;padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);line-height:2.1}
+*{-webkit-user-select:none!important;user-select:none!important;-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}[hidden]{display:none!important}
+.app{grid-template-columns:100px 1fr}.nav{width:84px;font:600 12.5px var(--font)}.nav:hover:after{display:none}
+.about{align-content:start}.about section{min-width:0;line-height:1.9}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{text-align:start;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut)}
+code,pre{color:var(--ac)}pre{overflow-x:auto;background:var(--panel2);padding:12px;border-radius:12px;text-align:left}
+@media(max-width:760px){.app{grid-template-columns:1fr}.nav{width:66px}.rail{justify-content:flex-start}.about{grid-template-columns:1fr}.wide2,.hero{grid-column:auto}}</style></head><body><div class="app"><nav class="rail"><div class="logo"><span></span></div><button class="nav on" data-i="0">خلاصه</button><button class="nav" data-i="1">ساخت</button><button class="nav" data-i="2">عملکرد</button><button class="nav" data-i="3">امکانات</button><button class="nav" data-i="4">راهنما</button><button class="nav" data-i="5">فروشگاه</button><button class="nav" data-i="6">کمبودها</button><button class="nav" data-i="7">متن ارائه</button></nav>
+<div class="main"><header class="top"><h1 id="ttl"></h1><div class="grow"></div><button class="chip-btn" id="th">تم</button></header><section class="page" id="pg"><div class="about view"><section class="glass pad hero wide2"><div><canvas id="orb" width="200" height="200"></canvas></div><div><span class="tag">پروژه‌ی دانشجویی</span><h2>Orbit Agent</h2><p>یک پنل PHP و MySQL برای اجرای خودکار کارهای چندمرحله‌ای، با کمک هوش مصنوعی.</p></div></section><section class="glass pad"><h3>وضعیت برای هدف فروشگاهی</h3><p><span class="pill error">هنوز آماده نیست</span></p><p>پایه‌ی خوبی دارد (مرحله‌ها، زمان‌بند، تأیید انسانی، اتصال AI)، اما فعلاً عکس محصول را نمی‌گیرد، دسته‌بندی سایت را نمی‌شناسد و چیزی در فروشگاه منتشر نمی‌کند.</p></section><section class="glass pad"><h3>سه اقدام فوری</h3><ul class="how"><li>فایل <code dir="ltr">add_users.php</code> رمزها را به‌صورت خام دارد؛ از سرور و فایل ارسالی پاکش کنید و همه‌ی رمزها را عوض کنید.</li><li>هاست InfinityFree رایگان را برای اجرای خودکار کنار بگذارید.</li><li>از سایت همکاری در فروش بپرسید API یا فید محصول دارد یا نه.</li></ul></section></div><div class="about view" hidden><section class="glass pad wide2"><h3>معماری</h3><div class="pipe"><span class="pn">مرورگر (JS)</span><i class="pl"></i><span class="pn">api.php</span><i class="pl"></i><span class="pn">lib.php (موتور)</span><i class="pl"></i><span class="pn">MySQL</span></div><p class="mut">سرویس‌های بیرونی: Anthropic یا OpenAI، تلگرام، ایمیل و سایت‌های هدف. فریم‌ورک و کتابخانه‌ی نصبی ندارد.</p></section><section class="glass pad"><h3>فایل‌ها</h3><div class="tw"><table><tr><th>فایل</th><th>کار</th></tr><tr><td><code dir="ltr">index.php</code></td><td>ورود و قاب برنامه</td></tr><tr><td><code dir="ltr">api.php</code></td><td>دستورهای پنل (JSON)</td></tr><tr><td><code dir="ltr">lib.php</code></td><td>دیتابیس، مراحل، زمان‌بند، AI، ارسال</td></tr><tr><td><code dir="ltr">install.php</code></td><td>نصب و ساخت جدول‌ها</td></tr><tr><td><code dir="ltr">cron.php</code></td><td>نقطه‌ی اجرای زمان‌بند</td></tr><tr><td><code dir="ltr">app.js / app.css</code></td><td>رابط و ظاهر</td></tr><tr><td><code dir="ltr">i18n.js / orb.js</code></td><td>دو زبان و گوی متحرک</td></tr></table></div></section><section class="glass pad"><h3>دیتابیس و امنیت موجود</h3><ul class="how"><li>جدول‌ها: users، settings، agents، tasks، runs، messages، approvals، memory، tokens.</li><li>رمز کاربران هش می‌شود و درخواست‌ها توکن CSRF دارند.</li><li>کوئری‌ها آماده (prepared) هستند.</li></ul></section><section class="glass pad wide2"><h3>مراحل نصب</h3><ul class="how"><li>فایل‌ها را در <code dir="ltr">htdocs</code> آپلود کنید.</li><li>دیتابیس MySQL بسازید.</li><li><code dir="ltr">install.php</code> را باز و فرم را پر کنید، سپس حذفش کنید.</li><li>در تنظیمات، AI و اعلان‌ها را وصل و تست کنید.</li><li>آدرس cron را تنظیم کنید (هشدار بخش «کمبودها»).</li></ul></section></div><div class="about view" hidden><section class="glass pad wide2"><h3>چرخه‌ی اجرا</h3><div class="pipe"><span class="pn">زمان‌بند یا دکمه‌ی اجرا</span><i class="pl"></i><span class="pn">مرحله ۱</span><i class="pl"></i><span class="pn">خروجی: {{prev}}</span><i class="pl"></i><span class="pn">مرحله ۲</span><i class="pl"></i><span class="pn">تأیید</span><i class="pl"></i><span class="pn">ارسال</span></div><ul class="how"><li>مرحله‌ها پشت سر هم اجرا می‌شوند و خروجی هر کدام ورودی متنی بعدی است.</li><li>اگر چیز تازه‌ای نباشد اجرا «رد شده» می‌شود و اگر خطا بدهد متوقف شده و پیام خطا ثبت می‌شود.</li><li>با روشن بودن تأیید، متنِ مرحله‌ی اعلان تا موافقت شما نگه داشته می‌شود.</li></ul></section><section class="glass pad"><h3>زمان‌بند</h3><ul class="how"><li>حالت‌ها: دستی، هر چند دقیقه، روزانه.</li><li>هر نوبت cron حداکثر ۵ کار با بودجه‌ی حدود ۲۸ ثانیه.</li><li>وقتی پنل باز است، مرورگر هم هر دقیقه زمان‌بند را صدا می‌زند.</li></ul></section><section class="glass pad"><h3>ایجنت در این ابزار یعنی چه؟</h3><p>هر ایجنت فقط «نام + نقش + دستور (prompt)» است که در مرحله‌ی AI استفاده می‌شود. خودش تصمیم نمی‌گیرد و ابزار صدا نمی‌زند؛ ترتیب کار را ورک‌فلو تعیین می‌کند.</p></section></div><div class="about view" hidden><section class="glass pad wide2"><h3>هفت نوع مرحله</h3><div class="tw"><table><tr><th>مرحله</th><th>کار</th></tr><tr><td>text</td><td>متن ثابت</td></tr><tr><td>fetch</td><td>خواندن متن یک صفحه (تا ۶۰۰۰ نویسه)</td></tr><tr><td>watch</td><td>هشدار تغییر صفحه</td></tr><tr><td>rss</td><td>موارد تازه‌ی فید</td></tr><tr><td>ping</td><td>بررسی روشن بودن سایت</td></tr><tr><td>ai</td><td>پردازش متن با هوش مصنوعی</td></tr><tr><td>notify</td><td>ارسال به صندوق، تلگرام یا ایمیل</td></tr></table></div></section><section class="glass pad"><h3>صفحه‌های پنل</h3><ul class="how"><li>فرمان: گفتگوی متنی و صوتی</li><li>داشبورد و گزارش‌ها</li><li>ایجنت‌ها و ورک‌فلوها</li><li>تأییدها و حافظه</li><li>تنظیمات و درباره</li></ul></section><section class="glass pad"><h3>ویژگی‌های دیگر</h3><ul class="how"><li>فارسی و انگلیسی، تم تیره و روشن</li><li>جستجوی سریع با Ctrl K</li><li>قالب‌های آماده‌ی ورک‌فلو</li><li>۳ ایجنت پیش‌فرض: Research، Analyst، Writer</li></ul></section></div><div class="about view" hidden><section class="glass pad"><h3>ساخت ایجنت</h3><ul class="how"><li>در تنظیمات، سرویس AI و کلید API را ذخیره و «تست» کنید.</li><li>صفحه‌ی ایجنت‌ها ← «ایجنت جدید».</li><li>نام، نقش و دستور دقیق بنویسید؛ رنگ و عکس دلخواه است.</li></ul></section><section class="glass pad"><h3>ساخت ورک‌فلو</h3><ul class="how"><li>ورک‌فلوی جدید ← قالب یا خالی.</li><li>ایجنت و زمان‌بندی را انتخاب کنید.</li><li>مرحله‌ها را بچینید و «تأیید قبل از ارسال» را روشن کنید.</li><li>ذخیره، اجرای دستی، و بررسی در گزارش‌ها.</li></ul></section><section class="glass pad wide2"><h3>نمونه‌ای که همین حالا قابل آزمایش است</h3><div class="pipe"><span class="pn">fetch: آدرس یک محصول</span><i class="pl"></i><span class="pn">ai: نوشتن توضیح</span><i class="pl"></i><span class="pn">notify: صندوق + تأیید</span></div><p>دستور ایجنت: «از متن صفحه، نام و مشخصات محصول را استخراج کن و توضیحی کوتاه و تازه به فارسی بنویس. چیزی از خودت اضافه نکن.»</p><p class="mut">این فقط آزمایش متنی است و محصولی منتشر نمی‌کند.</p></section><section class="glass pad wide2"><h3>فرمان‌های گفتگو</h3><ul class="how"><li>یادداشت: ...</li><li>یادم بنداز ۱۰ دقیقه دیگه ...</li><li>اجرا [نام ورک‌فلو]</li><li>وظایف</li></ul></section></div><div class="about view" hidden><section class="glass pad wide2"><h3>مسیر پیشنهادی</h3><div class="pipe"><span class="pn">لینک یا فید محصول</span><i class="pl"></i><span class="pn">دریافت اطلاعات و عکس</span><i class="pl"></i><span class="pn">تکراری؟</span><i class="pl"></i><span class="pn">بازنویسی توضیح</span><i class="pl"></i><span class="pn">انتخاب دسته</span><i class="pl"></i><span class="pn">تأیید شما</span><i class="pl"></i><span class="pn">انتشار</span><i class="pl"></i><span class="pn">به‌روزرسانی قیمت</span></div><p class="mut">فرض: فروشگاه شما وردپرس و ووکامرس است. اگر نیست، فقط بخش انتشار فرق می‌کند.</p></section><section class="glass pad"><h3>فروش و سود</h3><ul class="how"><li>محصول را از نوع «خارجی / وابسته» بسازید.</li><li>دکمه‌ی خرید به لینک همکاری اختصاصی شما برود تا فروش به نام شما ثبت شود.</li><li>مشتری خرید را در سایت مبدأ انجام می‌دهد.</li></ul></section><section class="glass pad"><h3>انتخاب دسته‌بندی</h3><ul class="how"><li>فهرست دسته‌ها را از فروشگاه بگیرید.</li><li>AI فقط شناسه‌ی یکی از همان‌ها و میزان اطمینان را برگرداند.</li><li>کد، شناسه را بررسی کند؛ اطمینان کم به تأیید دستی برود.</li></ul></section><section class="glass pad wide2"><h3>پیش از شروع</h3><p>اجازه‌ی استفاده از عکس و متن محصول را در قوانین برنامه‌ی همکاری بررسی کنید و به خریدار بگویید لینک‌ها همکاری در فروش هستند.</p></section></div><div class="about view" hidden><section class="glass pad wide2"><h3>کمبودها و راه‌حل</h3><div class="tw"><table><tr><th>اولویت</th><th>مشکل فعلی</th><th>تغییر لازم</th></tr><tr><td>بحرانی</td><td>cron بیرونی روی InfinityFree رایگان به‌خاطر سپر امنیتی مرورگر اجرا نمی‌شود</td><td>هاست پولی یا VPS با cron واقعی</td></tr><tr><td>بحرانی</td><td>fetch همه‌ی تگ‌ها را حذف می‌کند؛ عکس و ساختار از بین می‌رود</td><td>مرحله‌ی product_fetch با API یا خواندن HTML</td></tr><tr><td>بحرانی</td><td>اتصالی به فروشگاه نیست</td><td>مرحله‌ی publish با REST API ووکامرس</td></tr><tr><td>بحرانی</td><td>دسته‌بندی ندارد</td><td>مرحله‌ی categorize</td></tr><tr><td>مهم</td><td>خروجی فقط متن است</td><td>شیء محصول (JSON) و حلقه روی چند محصول</td></tr><tr><td>مهم</td><td>تأیید فقط برای اعلان است</td><td>تأیید محصول با پیش‌نمایش عکس، قیمت و دسته</td></tr><tr><td>مهم</td><td>با ویرایش ورک‌فلو حافظه‌ی تکراری‌ها پاک می‌شود</td><td>جدول products با آدرس مبدأ یکتا</td></tr><tr><td>مهم</td><td>قیمت و موجودی به‌روز نمی‌شود</td><td>ورک‌فلوی همگام‌سازی روزانه</td></tr><tr><td>امنیت</td><td>هر کاربر، حتی guest، تنظیمات و همه‌ی داده‌ها را تغییر می‌دهد</td><td>نقش مدیر و کاربر</td></tr><tr><td>امنیت</td><td>تغییر آدرس AI می‌تواند کلید API را به سرور دیگری بفرستد</td><td>فقط مدیر، با فهرست آدرس مجاز</td></tr><tr><td>امنیت</td><td>بررسی آدرس داخلی فقط قبل از redirect است</td><td>بررسی هر مقصد redirect</td></tr><tr><td>پایداری</td><td>تلاش مجدد و صف ندارد</td><td>صف، retry و فاصله بین درخواست‌ها</td></tr></table></div></section><section class="glass pad wide2"><h3>کدام فایل تغییر کند</h3><div class="tw"><table><tr><th>فایل</th><th>تغییر</th></tr><tr><td><code dir="ltr">lib.php</code></td><td>سه مرحله‌ی تازه و اتصال فروشگاه</td></tr><tr><td><code dir="ltr">api.php</code></td><td>افزودن به STEP_TYPES، کلیدهای فروشگاه، تأیید انتشار</td></tr><tr><td><code dir="ltr">install.php</code></td><td>جدول products (و migrate برای نصب فعلی)</td></tr><tr><td><code dir="ltr">app.js / i18n.js</code></td><td>فرم مرحله‌ها، قالب آماده، ترجمه</td></tr></table></div></section><section class="glass pad wide2"><h3>داده‌ای که به ووکامرس فرستاده می‌شود</h3><p>به مسیر <code dir="ltr">POST /wp-json/wc/v3/products</code></p><pre dir="ltr">{"name":"...","type":"external","status":"draft",
+ "external_url":"AFFILIATE_LINK","regular_price":"...",
+ "description":"...","categories":[{"id":12}],
+ "images":[{"src":"https://.../photo.jpg"}]}</pre></section><section class="glass pad wide2"><h3>نقشه‌ی راه</h3><ul class="how"><li>امنیت و انتقال هاست.</li><li>دریافت یک محصول با عکس از منبع.</li><li>انتشار به‌صورت پیش‌نویس در فروشگاه آزمایشی.</li><li>دسته‌بندی و تأیید.</li><li>پردازش گروهی و همگام‌سازی قیمت.</li></ul></section></div><div class="about view" hidden><section class="glass pad wide2"><div class="hd"><h3>متن گزارش</h3><button class="btn primary" id="cp">کپی متن</button></div><div id="rep">گزارش پروژه‌ی Orbit Agent (ایجنت اوربیت)
+
+۱. مقدمه
+سلام. پروژه‌ی ما Orbit Agent است؛ یک پنل تحت وب که کارهای تکراری را به‌صورت مرحله‌به‌مرحله و زمان‌بندی‌شده اجرا می‌کند و در صورت نیاز از هوش مصنوعی کمک می‌گیرد.
+
+۲. هدف نهایی
+می‌خواهیم سیستم را به سایت فروشگاهی خودمان و یک سایت همکاری در فروش وصل کنیم. ایجنت باید نام، قیمت، توضیحات و عکس محصول را بردارد، دسته‌بندی مناسب را انتخاب کند و محصول را در سایت ما قرار دهد. وقتی کسی از مسیر سایت ما خرید کند، سود همکاری به ما می‌رسد.
+
+۳. ساختار فنی
+پروژه با PHP و MySQL در سمت سرور و HTML، CSS و JavaScript در سمت کاربر ساخته شده است. رابط کاربری با api.php ارتباط دارد و موتور اصلی در lib.php قرار دارد. فریم‌ورک نصبی ندارد و نصب آن با install.php انجام می‌شود.
+
+۴. روش کار
+هر کار یک «ورک‌فلو» با چند مرحله است و خروجی هر مرحله به مرحله‌ی بعد می‌رود. اجرا می‌تواند دستی، هر چند دقیقه یا روزانه باشد. اگر تأیید دستی روشن باشد، پیام قبل از ارسال منتظر موافقت ما می‌ماند. هر ایجنت شامل نام، نقش و دستور کار برای هوش مصنوعی است.
+
+۵. کارهای انجام‌شده
+• ورود کاربران با رمز هش‌شده و محافظت درخواست‌ها
+• ساخت و مدیریت ایجنت‌ها و ورک‌فلوها
+• هفت نوع مرحله: متن، دریافت صفحه، پایش تغییر، خبرخوان RSS، بررسی سایت، هوش مصنوعی و اعلان
+• اتصال به Anthropic یا سرویس‌های سازگار با OpenAI
+• ارسال به صندوق پنل، تلگرام و ایمیل
+• زمان‌بند، صف تأیید، حافظه، داشبورد و گزارش اجراها
+• گفتگوی متنی و صوتی، فارسی و انگلیسی، تم تیره و روشن
+• بررسی کد پروژه و شناسایی کمبودها برای هدف فروشگاهی
+
+۶. کارهایی که باید انجام شود
+الف) امنیت و زیرساخت
+• حذف فایل add_users.php و تغییر همه‌ی رمزها
+• جدا کردن دسترسی مدیر و کاربر عادی
+• محافظت از کلید هوش مصنوعی و بررسی آدرس‌های redirect
+• انتقال به هاستی که cron واقعی داشته باشد
+ب) اتصال فروشگاهی
+• دریافت اطلاعات و عکس محصول از API یا فید سایت همکاری
+• انتخاب دسته‌بندی از فهرست دسته‌های فروشگاه
+• بازنویسی توضیحات بدون افزودن اطلاعات نادرست
+• انتشار محصول در فروشگاه با لینک همکاری ما
+• تأیید محصول با پیش‌نمایش عکس، قیمت و دسته
+ج) نگهداری
+• ثبت محصولات برای جلوگیری از تکرار
+• به‌روزرسانی قیمت و موجودی
+• صف پردازش و تلاش مجدد در صورت خطا
+
+۷. مراحل پیشنهادی اجرا
+اول امنیت و هاست، سپس دریافت آزمایشی یک محصول، بعد انتشار آن به‌صورت پیش‌نویس، سپس دسته‌بندی و تأیید، و در پایان پردازش گروهی و همگام‌سازی.
+
+۸. چالش‌ها
+سایت همکاری ممکن است API نداشته باشد. استفاده از عکس و متن محصول هم باید طبق قوانین برنامه‌ی همکاری باشد.
+
+۹. جمع‌بندی
+هسته‌ی اتوماسیون پروژه ساخته شده است، اما بخش فروشگاهی هنوز پیاده‌سازی نشده. قدم بعدی، انتخاب سایت همکاری و انتقال آزمایشی اولین محصول است.
+
+با تشکر از توجه شما.
+</div></section></div></section></div></div>
+<script>// Animated voice orb: flowing waves inside a glowing sphere
+function Orb(cv, opt) {
+  var ctx = cv.getContext('2d'), W = cv.width, H = cv.height, mode = (opt && opt.mode) || 'idle', t = 0, amp = 0.2, raf;
+  var LAYERS = [
+    { c: '255,120,225', a: .95, f: 7.2, s: 1.0, p: 0.0, w: 1.7 },
+    { c: '130,150',     a: .9,  f: 5.4, s: -0.8, p: 2.1, w: 1.7, rgb: '130,155,255' },
+    { c: '100,230,255', a: .85, f: 9.0, s: 1.35, p: 4.2, w: 1.4 }
+  ];
+  var STEPS = 110;
+  function draw() {
+    var target = mode === 'listening' ? 0.62 : mode === 'thinking' ? 0.42 : 0.24;
+    amp += (target - amp) * 0.05; t += mode === 'thinking' ? 0.045 : mode === 'listening' ? 0.038 : 0.022;
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.3 * (1 + 0.012 * Math.sin(t * 1.6));
+    // outer glow: fades to fully transparent before the canvas edge, so it never gets cut off
+    var gr = Math.min(W, H) / 2, g = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, gr);
+    g.addColorStop(0, 'rgba(60,170,255,.34)'); g.addColorStop(.45, 'rgba(60,150,255,.14)'); g.addColorStop(1, 'rgba(60,150,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, gr, 0, 6.2832); ctx.fill();
+    // sphere body
+    var s = ctx.createRadialGradient(cx - R * .3, cy - R * .35, R * .1, cx, cy, R);
+    s.addColorStop(0, 'rgba(120,220,255,.20)'); s.addColorStop(.75, 'rgba(30,90,200,.14)'); s.addColorStop(1, 'rgba(70,200,255,.55)');
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.fillStyle = s; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(90,210,255,.85)'; ctx.stroke();
+    // waves
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R - 2, 0, 6.2832); ctx.clip();
+    for (var k = 0; k < LAYERS.length; k++) {
+      var L = LAYERS[k], rgb = L.rgb || L.c, pts = [];
+      for (var i = 0; i <= STEPS; i++) {
+        var u = i / STEPS, x = cx - R + u * 2 * R, env = Math.pow(Math.sin(u * Math.PI), 1.3);
+        var y = cy + env * R * amp * (Math.sin(u * L.f + t * 2.2 * L.s + L.p) * 0.62 + Math.sin(u * L.f * 1.9 - t * 1.6 * L.s + L.p * 1.7) * 0.38);
+        pts.push(x, y);
+      }
+      ctx.beginPath(); ctx.moveTo(pts[0], pts[1]);
+      for (var j = 2; j < pts.length; j += 2) ctx.lineTo(pts[j], pts[j + 1]);
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = L.w;
+      ctx.shadowColor = 'rgba(' + rgb + ',.9)'; ctx.shadowBlur = 8; ctx.strokeStyle = 'rgba(' + rgb + ',' + L.a + ')'; ctx.stroke();
+      ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,.85)';
+      for (var d = 0; d < 14; d++) { var idx = ((Math.floor(d * STEPS / 14 + t * 14 * Math.abs(L.s))) % STEPS) * 2; ctx.fillRect(pts[idx] - 1, pts[idx + 1] - 1, 2, 2); }
+    }
+    ctx.restore();
+    raf = requestAnimationFrame(draw);
+  }
+  draw();
+  return { set: function (m) { mode = m; }, stop: function () { cancelAnimationFrame(raf); } };
+}
+
+var B=document.querySelectorAll('.nav'),V=document.querySelectorAll('.view'),T=["نتیجه‌ی بررسی", "پروژه چطور ساخته شده", "سیستم چطور کار می‌کند", "چه امکاناتی دارد", "ساخت ایجنت و استفاده", "سیستم هدف شما", "چه کم دارد و چه باید تغییر کند", "متن کامل گزارش برای ارائه"];
+function go(i){B.forEach(function(b,k){b.classList.toggle('on',k===i)});V.forEach(function(v,k){v.hidden=k!==i});ttl.textContent=T[i];pg.scrollTop=0}
+B.forEach(function(b,i){b.onclick=function(){go(i)}});go(0);
+th.onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+Orb(document.getElementById('orb'),{mode:'idle'});
+cp.onclick=function(){var x=rep.textContent;function ok(){cp.textContent='کپی شد';setTimeout(function(){cp.textContent='کپی متن'},1500)}
+function old(){var a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.style.setProperty('user-select','text','important');a.style.setProperty('-webkit-user-select','text','important');a.select();if(document.execCommand('copy'))ok();a.remove()}
+if(navigator.clipboard)navigator.clipboard.writeText(x).then(ok,old);else old()};</script></body></html>
